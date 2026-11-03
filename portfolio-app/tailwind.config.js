@@ -19,7 +19,7 @@ export default {
         },
         accent: {
           purple:  '#7c3aed',
-          violet:  '#8b5cf6',
+          violet:  '#a78bfa',
           pink:    '#ec4899',
           cyan:    '#06b6d4',
           glow:    'rgba(124,58,237,0.25)',
@@ -27,7 +27,7 @@ export default {
         text: {
           primary:   '#f4f4f8',
           secondary: '#a0a0b8',
-          muted:     '#5a5a7a',
+          muted:     '#9898b2',
         },
       },
       backgroundImage: {

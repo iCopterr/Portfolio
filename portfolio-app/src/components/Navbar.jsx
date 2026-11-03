@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 const links = [
   { label: 'Home',     href: '#hero'     },
   { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills',   href: '#skills'   },
   { label: 'About',    href: '#about'    },
   { label: 'Contact',  href: '#contact'  },
@@ -33,7 +34,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-6">
           {links.map(l => (
             <li key={l.label}>
               <a
@@ -53,6 +54,8 @@ export default function Navbar() {
           className="md:hidden text-text-secondary hover:text-text-primary transition-colors"
           onClick={() => setOpen(o => !o)}
           aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -65,6 +68,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
+            id="mobile-navigation"
             className="md:hidden overflow-hidden bg-bg-secondary border-b border-bg-border"
           >
             <ul className="flex flex-col px-6 py-4 gap-4">

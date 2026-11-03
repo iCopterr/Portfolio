@@ -1,4 +1,3 @@
-import React from 'react'
 
 /**
  * GitHub brand icon as inline SVG.

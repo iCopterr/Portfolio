@@ -1,4 +1,3 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Phone } from 'lucide-react'
 import GithubIcon from './GithubIcon'
@@ -16,8 +15,8 @@ const contactLinks = [
     id: 'contact-email',
     icon: <Mail size={22} />,
     label: 'Email',
-    value: 'sorayot.udo@student.mahidol.edu',
-    href: 'mailto:sorayot.udo@student.mahidol.edu',
+    value: 'sorayot.u@gmail.com',
+    href: 'mailto:sorayot.u@gmail.com',
     color: 'hover:border-cyan-500/50 hover:text-white',
   },
   {
@@ -48,7 +47,7 @@ export default function Contact() {
           Contact
         </h2>
         <p className="text-text-secondary max-w-lg mx-auto text-base">
-          I'm currently open to internship opportunities. Feel free to reach out via any of the channels below.
+          I'm available from January 2027 for internship or software development opportunities. Feel free to reach out via any of the channels below.
         </p>
         <div className="mx-auto mt-6 w-16 h-1 rounded-full bg-gradient-to-r from-accent-purple to-accent-pink" />
       </motion.div>
@@ -79,11 +78,11 @@ export default function Contact() {
               <div className="w-12 h-12 rounded-lg bg-bg-border flex items-center justify-center text-accent-violet flex-shrink-0">
                 {link.icon}
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-mono uppercase tracking-widest text-text-muted mb-1">
                   {link.label}
                 </p>
-                <p className="text-base font-medium text-text-primary">{link.value}</p>
+                <p className="text-base font-medium text-text-primary break-all">{link.value}</p>
               </div>
             </motion.a>
           ))}

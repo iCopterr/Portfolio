@@ -1,117 +1,24 @@
-import React from 'react'
 import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
-import GithubIcon from './GithubIcon'
+import { ShoppingCart, ScanLine, PawPrint, Recycle, Activity, AudioLines, ArrowUpRight } from 'lucide-react'
+const icons = { ShoppingCart, ScanLine, PawPrint, Recycle, Activity, AudioLines }
 
-/**
- * Reusable Project Card component
- * Props: title, description, tech[], githubUrl, demoUrl, featured, icon, gradient
- */
-export default function ProjectCard({
-  title,
-  description,
-  tech = [],
-  githubUrl,
-  demoUrl,
-  featured = false,
-  icon,
-  gradient,
-  index = 0,
-}) {
+export default function ProjectCard({ project, onOpen, index }) {
+  const Icon = icons[project.icon]
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay: index * 0.12, ease: 'easeOut' }}
-      whileHover={{ y: -6, transition: { duration: 0.25 } }}
-      className={`relative group rounded-2xl overflow-hidden transition-shadow duration-300 ${
-        featured
-          ? 'border border-accent-violet/30 shadow-card hover:shadow-card-hover'
-          : 'border border-bg-border hover:border-accent-violet/30 shadow-card hover:shadow-card-hover'
-      }`}
-      style={{ background: '#16161e' }}
-    >
-      {/* Top accent bar */}
-      <div
-        className="h-1 w-full"
-        style={{ background: gradient || 'linear-gradient(90deg,#7c3aed,#ec4899)' }}
-      />
-
-      {/* Subtle inner glow on hover */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.08) 0%, transparent 70%)',
-        }}
-      />
-
-      <div className="p-6 flex flex-col h-full gap-4 relative z-10">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-3">
-          {/* Icon bubble */}
-          <div
-            className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
-            style={{ background: 'rgba(124,58,237,0.1)' }}
-          >
-            {icon}
-          </div>
-
-          {/* Links */}
-          <div className="flex items-center gap-2 pt-0.5">
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${title} GitHub`}
-                className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-bg-border transition-all duration-200"
-              >
-              <GithubIcon size={16} />
-              </a>
-            )}
-            {demoUrl && (
-              <a
-                href={demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${title} demo`}
-                className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-bg-border transition-all duration-200"
-              >
-                <ExternalLink size={16} />
-              </a>
-            )}
-          </div>
+    <motion.article initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.04 }} className={`glass rounded-2xl overflow-hidden flex flex-col shadow-card ${project.featured ? 'border-accent-violet/40' : ''}`}>
+      <div className={`h-1 bg-gradient-to-r ${project.featured ? 'from-accent-purple to-accent-pink' : 'from-accent-purple/40 to-accent-cyan/30'}`} />
+      <div className="p-6 flex flex-col flex-1 gap-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="w-11 h-11 rounded-xl bg-accent-purple/10 text-accent-violet flex items-center justify-center"><Icon size={23} aria-hidden="true" /></div>
+          {project.metric ? <span className="rounded-full border border-accent-violet/40 bg-accent-purple/15 px-3 py-1 text-sm text-violet-200 font-semibold">{project.metric}</span> : project.featured && <span className="text-xs font-mono uppercase tracking-widest text-accent-violet">Featured</span>}
         </div>
-
-        {/* Title */}
-        <div>
-          {featured && (
-            <span className="inline-block text-[10px] font-mono font-semibold tracking-widest uppercase text-accent-violet mb-2">
-              Featured
-            </span>
-          )}
-          <h3 className="text-text-primary font-bold text-lg leading-snug group-hover:text-gradient transition-all duration-300">
-            {title}
-          </h3>
-        </div>
-
-        {/* Description */}
-        <p className="text-text-secondary text-sm leading-relaxed flex-grow">
-          {description}
-        </p>
-
-        {/* Tech stack */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-bg-border">
-          {tech.map(t => (
-            <span
-              key={t}
-              className="text-[11px] font-mono px-2.5 py-1 rounded-full text-accent-violet bg-accent-purple/10 border border-accent-purple/20"
-            >
-              {t}
-            </span>
-          ))}
+        <div><p className="text-xs text-text-secondary mb-2">{project.category}</p><h3 className="text-lg font-bold leading-snug">{project.title}</h3></div>
+        <p className="text-sm text-text-secondary leading-relaxed flex-1">{project.shortDescription}</p>
+        <div className="flex flex-wrap gap-2">{project.technologies.slice(0, 4).map(t => <span className="tech-badge" key={t}>{t}</span>)}{project.technologies.length > 4 && <span className="tech-badge">+{project.technologies.length - 4}</span>}</div>
+        <p className="text-xs text-text-secondary">{project.status}</p>
+        <div className="flex flex-wrap items-center gap-3 border-t border-bg-border pt-4">
+          <button className="btn-primary" onClick={() => onOpen(project)} aria-label={`View details: ${project.title}`}>View Details <ArrowUpRight size={15} aria-hidden="true" /></button>
+          {project.demoUrl && <a className="text-sm font-medium text-violet-300 hover:text-white" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${project.demoLabel}: ${project.title} (opens in a new tab)`}>{project.demoLabel} ↗</a>}
         </div>
       </div>
     </motion.article>

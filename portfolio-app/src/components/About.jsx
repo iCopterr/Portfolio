@@ -1,4 +1,3 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 import { GraduationCap, Cpu, Globe, Heart } from 'lucide-react'
 
@@ -6,7 +5,7 @@ const highlights = [
   {
     icon: <GraduationCap size={20} className="text-accent-violet" />,
     label: 'Education',
-    value: 'ICT Mahidol — Software Engineering Track (Year 3)',
+    value: 'ICT Mahidol — Software Engineering Track (Year 4) · Expected May 2027',
   },
   {
     icon: <Globe size={20} className="text-accent-cyan" />,
@@ -16,12 +15,12 @@ const highlights = [
   {
     icon: <Cpu size={20} className="text-accent-pink" />,
     label: 'Interests',
-    value: 'Programming · AI/ML Integration · Clean Architecture',
+    value: 'Backend Development · Software Automation',
   },
   {
     icon: <Heart size={20} className="text-rose-400" />,
     label: 'Currently',
-    value: 'Seeking a Software Engineer Internship',
+    value: 'Available from January 2027',
   },
 ]
 
@@ -47,9 +46,9 @@ export default function About() {
           <div className="space-y-5 text-text-secondary text-base leading-relaxed">
             <p>
               I'm <span className="text-text-primary font-semibold">Sorayot Udomkijkosol</span>, a
-              third-year ICT student at Mahidol University specializing in Software Engineering. I enjoy
-              working across the full stack, from designing RESTful APIs and database schemas to
-              building responsive and user-friendly frontends.
+              fourth-year ICT student at Mahidol University specializing in Software Engineering. I enjoy
+              backend and full-stack software development. Through academic and personal projects,
+              I’ve worked with Python, JavaScript, Node.js, Express.js, and relational databases to build practical applications.
             </p>
             <p>
               My projects include a{' '}
@@ -57,17 +56,17 @@ export default function About() {
               authentication and admin systems, a{' '}
               <span className="text-accent-cyan">Flutter-based fitness app</span>, and a{' '}
               <span className="text-accent-pink">Python-based voice authentication system</span>{' '}
-              involving signal processing. I focus on writing clean, maintainable code and building
-              scalable systems.
+              involving signal processing.
             </p>
             <p>
-              I’m particularly interested in pursuing a career as a full-stack / backend software
-              engineer, using technologies such as React, Node.js, and Python. I’m always learning
-              new tools, exploring software architecture patterns, and improving my development workflow.
+              Beyond university projects, I’ve developed a desktop automation application used by more than 50 people
+              and explored AI-assisted development through Roblox games involving client-server systems, persistent data, and virtual economies.
             </p>
             <p>
-              I'm currently seeking internship opportunities where I can contribute to real-world
-              projects and grow as a software engineer.
+              I also completed an IT Support internship at LINE BK, gaining practical experience in computer setup automation, troubleshooting, and IT operations.
+            </p>
+            <p>
+              I’m looking for opportunities to contribute to real software projects, improve my engineering skills, and learn from experienced developers.
             </p>
           </div>
         </motion.div>

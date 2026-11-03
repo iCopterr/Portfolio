@@ -1,4 +1,3 @@
-import React from 'react'
 
 /** Subtle visual separator between sections */
 export default function SectionDivider() {

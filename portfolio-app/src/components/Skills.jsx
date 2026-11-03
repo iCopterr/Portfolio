@@ -1,37 +1,80 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 
 const skillGroups = [
   {
-    label: 'Languages',
-    icon: '⌨️',
-    color: 'from-violet-500 to-purple-600',
-    skills: ['JavaScript', 'Python', 'Dart', 'HTML', 'CSS', 'C'],
+    "label": "Programming Languages",
+    "icon": "⌨",
+    "color": "from-violet-500 to-purple-600",
+    "skills": [
+      "Python",
+      "JavaScript",
+      "Java",
+      "Luau",
+      "Dart",
+      "SQL",
+      "C",
+      "HTML / CSS",
+      "Windows Batch Scripting"
+    ]
   },
   {
-    label: 'Frontend',
-    icon: '🖥️',
-    color: 'from-blue-500 to-cyan-500',
-    skills: ['React', 'Flutter'],
+    "label": "Backend",
+    "icon": "⚙",
+    "color": "from-emerald-500 to-teal-500",
+    "skills": [
+      "Node.js",
+      "Express.js",
+      "Flask",
+      "REST API Development"
+    ]
   },
   {
-    label: 'Backend',
-    icon: '⚙️',
-    color: 'from-emerald-500 to-teal-500',
-    skills: ['Node.js', 'Express', 'REST API', 'FLASK'],
+    "label": "Frontend / Mobile",
+    "icon": "◇",
+    "color": "from-blue-500 to-cyan-500",
+    "skills": [
+      "React",
+      "Flutter",
+      "HTML / CSS",
+      "Tailwind CSS"
+    ]
   },
   {
-    label: 'Database',
-    icon: '🗄️',
-    color: 'from-orange-500 to-rose-500',
-    skills: ['MySQL', 'SQLite'],
+    "label": "Databases",
+    "icon": "▤",
+    "color": "from-orange-500 to-rose-500",
+    "skills": [
+      "MySQL",
+      "SQLite"
+    ]
   },
   {
-    label: 'Tools & Other',
-    icon: '🛠️',
-    color: 'from-pink-500 to-fuchsia-600',
-    skills: ['Git', 'GitHub', 'NumPy', 'SciPy', 'FFT'],
+    "label": "Development Tools",
+    "icon": "⌘",
+    "color": "from-pink-500 to-fuchsia-600",
+    "skills": [
+      "Git",
+      "GitHub",
+      "Roblox Studio",
+      "Rojo",
+      "VS Code",
+      "Vercel"
+    ]
   },
+  {
+    "label": "Automation / Other",
+    "icon": "↻",
+    "color": "from-violet-500 to-blue-500",
+    "skills": [
+      "OpenCV",
+      "NumPy",
+      "PyAutoGUI",
+      "PyDirectInput",
+      "Tkinter",
+      "Windows Troubleshooting",
+      "AI-Assisted Development"
+    ]
+  }
 ]
 
 function SkillBadge({ name, delay }) {

@@ -48,3 +48,25 @@
     @apply px-6 py-24 md:px-12 lg:px-24;
   }
 }
+
+
+@layer base {
+  section[id] { scroll-margin-top: 6rem; }
+  :focus-visible { outline: 2px solid #c4b5fd; outline-offset: 4px; }
+}
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold bg-accent-purple text-white hover:bg-violet-700 transition-colors; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold glass text-text-primary hover:border-accent-violet transition-colors; }
+  .tech-badge { @apply text-xs px-2.5 py-1 rounded-full text-violet-200 bg-accent-purple/10 border border-accent-purple/25; }
+}
+.skip-link { position: fixed; top: -5rem; left: 1rem; z-index: 100; background: #7c3aed; padding: .75rem 1rem; border-radius: .5rem; }
+.skip-link:focus { top: 1rem; }
+.project-dialog { width: min(52rem, calc(100% - 2rem)); max-height: 88dvh; margin: auto; padding: 0; color: #f4f4f8; background: #16161e; border: 1px solid rgba(167,139,250,.35); border-radius: 1rem; overflow-y: auto; box-shadow: 0 24px 100px #0009; }
+.project-dialog::backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(6px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Contain section entrance transforms on narrow viewports. */
+main { overflow-x: clip; }
