@@ -4,37 +4,45 @@ export const projectFilters = ["All", "Web Development", "Desktop / Automation",
 export const projects = [
   {
     "id": "sports-commerce",
-    "title": "Sports E-Commerce Web Application",
+    "title": "Chomthip Sport — E-Commerce Web Application",
     "category": "Full Stack Web Development",
     "filter": "Web Development",
-    "shortDescription": "A university group project connecting a sports equipment storefront with product administration, authentication, and a MySQL backend.",
-    "detailedDescription": "A full-stack sports equipment e-commerce application developed as a university group project, featuring product management, customer-facing shopping features, and an administrative interface.",
+    "shortDescription": "A university group project with a sports equipment storefront, multi-criteria product search, and an admin interface backed by Express and MySQL.",
+    "detailedDescription": "Chomthip Sport is a full-stack sports equipment e-commerce application developed as a university group project. Customers can browse and filter products, while administrators use a session-authenticated interface to manage products, images, and profiles.",
     "technologies": [
-      "HTML",
-      "CSS",
-      "JavaScript",
       "Node.js",
       "Express.js",
-      "MySQL"
+      "MySQL",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Multer",
+      "Express Session"
     ],
     "features": [
-      "Product catalog and customer-facing shopping interface",
-      "User authentication and sessions",
-      "Product and administrative CRUD operations",
-      "Image uploads and database integration"
+      "Customer storefront with a browsable sports equipment catalog",
+      "Product search and filtering by keyword, category, brand, product type, and price range",
+      "Session-based administrator sign-in and protected product / profile management routes",
+      "Product creation, viewing, editing, and deletion through the admin interface",
+      "Multiple product image uploads, image replacement, and file cleanup"
     ],
     "technicalHighlights": [
-      "REST-style backend routes",
-      "Relational database management",
-      "Session-based authentication",
-      "Full-stack application integration"
+      "Express backend endpoints for product retrieval and management",
+      "MySQL connection pooling for database access",
+      "Parameterized SQL queries for product retrieval and management",
+      "Express Session for administrator authentication and route protection",
+      "Multer for handling multiple uploaded product images",
+      "Image replacement and cleanup alongside product updates"
     ],
     "contributions": [
-      "Full-stack developer in the university group project: built backend APIs and session-based authentication with Node.js, Express.js, and MySQL; integrated image uploads."
+      "Worked as a full-stack developer in the university group project, developing the storefront and administrative interface.",
+      "Implemented product endpoints, MySQL integration, and multi-criteria search and filtering.",
+      "Implemented administrator sessions, protected management routes, and product CRUD with image upload / replacement handling."
     ],
     "status": "Academic project",
     "featured": true,
-    "icon": "ShoppingCart"
+    "icon": "ShoppingCart",
+    "githubUrl": "https://github.com/iCopterr/Sports-Equipment-E-commerce-Website"
   },
   {
     "id": "inazuma",
@@ -57,7 +65,7 @@ export const projects = [
     "features": [
       "OpenCV template matching and automated mouse / keyboard input",
       "Multiple automation modes and state-based workflow control",
-      "Tkinter GUI with Start/Stop controls and keyboard shortcuts",
+      "Tkinter GUI with Start/Stop controls, mode selection, and keyboard shortcuts",
       "License activation and device-bound validation",
       "30-minute trial mode",
       "Automatic workflow restart and recovery"
@@ -70,8 +78,10 @@ export const projects = [
       "Windows application distribution"
     ],
     "contributions": [
-      "Developed and distributed the desktop automation application.",
-      "Worked on computer vision, workflow logic, the desktop interface, and licensing."
+      "Developed and distributed the Windows desktop application to more than 50 real users.",
+      "Implemented OpenCV template matching, configurable detection thresholds, automated inputs, and state-based workflow control across multiple automation modes.",
+      "Built the Tkinter interface with mode selection, Start/Stop controls, and keyboard shortcuts.",
+      "Integrated online license activation, device-based validation, and a 30-minute trial mode."
     ],
     "status": "Distributed to users",
     "featured": true,
@@ -113,8 +123,10 @@ export const projects = [
       "Verification scripts and development documentation"
     ],
     "contributions": [
-      "Gameplay design and feature specifications",
-      "AI-supported code integration, debugging, and iterative testing"
+      "Designed the pet simulation prototype and feature specifications for hatching, collection, feeding, and progression.",
+      "Used AI coding tools to support integration of randomized feeding, food purchasing, pet growth, and virtual economy mechanics.",
+      "Worked with modular client-server services, shared configuration, server-side validation, inventory management, and DataStore / player-session handling.",
+      "Used Rojo, Git, project documentation, and verification scripts for debugging, iterative development, and testing."
     ],
     "status": "Prototype / Pre-production",
     "featured": false,
@@ -141,7 +153,7 @@ export const projects = [
       "Eight themed gameplay zones",
       "Randomized trash collection and interactive skill checks",
       "Backpack inventory and item selling",
-      "Pet hatching and equipment",
+      "Pet hatching, pet equipment, and equipment upgrades",
       "Rare trash mutations and in-game currencies",
       "Tool crate rewards and zone unlocking"
     ],
@@ -154,8 +166,10 @@ export const projects = [
       "Modular collection / selling services and testing checklists"
     ],
     "contributions": [
-      "Game mechanics design and system planning",
-      "AI-supported code integration and iterative testing"
+      "Designed collection, inventory, and zone progression mechanics using an AI-assisted development workflow.",
+      "Integrated collection skill checks, pet hatching, equipment upgrades, and in-game currency systems with AI coding support.",
+      "Worked with server-authoritative rewards, weighted random item selection, and configurable economy systems.",
+      "Organized development through architecture documentation, testing checklists, and partial Rojo source integration."
     ],
     "status": "In Development",
     "featured": false,
@@ -166,62 +180,78 @@ export const projects = [
   },
   {
     "id": "fitness",
-    "title": "Fitness Tracking Mobile Application",
+    "title": "Wirtz Ballon d’Or Fitness — Workout Tracking Application",
     "category": "Mobile Application Development",
     "filter": "Mobile Development",
-    "shortDescription": "A Flutter application for logging workouts, reviewing activity history, tracking streaks, and visualizing progress.",
-    "detailedDescription": "An academic fitness tracking application with local SQLite storage for workout records and activity history.",
+    "shortDescription": "A Flutter workout tracker with exercise records, local SQLite persistence, consecutive-day streaks, and interactive seven-day activity charts.",
+    "detailedDescription": "Wirtz Ballon d’Or Fitness is a university group project for recording workout sessions, managing exercises, and monitoring activity progress. Related Workout and Exercise records are stored locally in SQLite, with mobile screens for workout management, exercise details, and progress monitoring.",
     "technologies": [
       "Flutter",
       "Dart",
-      "SQLite"
+      "SQLite",
+      "sqflite",
+      "fl_chart"
     ],
     "features": [
-      "Workout logging",
-      "Activity history",
-      "Streak tracking",
-      "SQLite local storage",
-      "Progress visualizations"
+      "Create, view, edit, and delete workout sessions and exercise records",
+      "Record workout categories, sets, repetitions, weights, and duration",
+      "Review workout history and exercise details across multiple screens",
+      "Track streaks based on consecutive activity dates",
+      "Explore interactive line charts of workout frequency over the previous seven days",
+      "Persist workout and exercise data locally with SQLite"
     ],
     "technicalHighlights": [
-      "Local relational data storage",
-      "Flutter / Dart mobile UI",
-      "Progress visualization from recorded activity"
+      "Related Workout and Exercise data models for structured session and exercise records",
+      "SQLite CRUD operations through sqflite",
+      "Date-based calculations for consecutive-day activity streaks",
+      "Seven-day workout frequency visualization with fl_chart",
+      "Flutter interfaces and multi-page navigation for workout and progress management"
     ],
     "contributions": [
-      "Implemented application logic, multi-page navigation, and SQLite local storage as part of the group project."
+      "Implemented application logic and mobile interfaces for workout management, exercise details, and progress monitoring as part of the group project.",
+      "Designed Workout / Exercise models and implemented CRUD operations with local SQLite storage.",
+      "Developed streak calculations, multi-page navigation, and interactive activity charts."
     ],
     "status": "Academic project",
     "featured": false,
-    "icon": "Activity"
+    "icon": "Activity",
+    "githubUrl": "https://github.com/iCopterr/Wirtz-ballon-d-or-fitness-project"
   },
   {
     "id": "voice",
     "title": "Voice Authentication System",
     "category": "Python / Digital Signal Processing",
     "filter": "Python / Other",
-    "shortDescription": "A Python voice verification project comparing frequency-domain audio features using FFT and cosine similarity.",
-    "detailedDescription": "An academic exploration of signal processing for voice verification. Audio is normalized and transformed into frequency-domain features for threshold-based comparisons. This is an experimental project, not a commercially validated biometric system.",
+    "shortDescription": "A command-line voice verification prototype that builds FFT-based voiceprints from recordings and compares them using cosine similarity.",
+    "detailedDescription": "A university voice authentication prototype that registers and compares voice recordings using digital signal processing. Audio is preprocessed into overlapping, windowed frames, transformed into frequency-domain features, and summarized as a normalized voiceprint for similarity-based comparison. This is an experimental project, not a commercially validated biometric system.",
     "technologies": [
       "Python",
       "NumPy",
+      "SciPy",
+      "SoundDevice",
       "FFT",
-      "Cosine Similarity", "SciPy", "SoundDevice"
+      "Cosine Similarity"
     ],
     "features": [
-      "Voice recording",
-      "Audio normalization",
-      "FFT-based feature extraction",
-      "Similarity calculation",
-      "Threshold-based decisions"
+      "Command-line interface for voice registration and authentication",
+      "Audio recording and amplitude normalization",
+      "Overlapping frame segmentation and Hamming windowing",
+      "Voiceprint generation from frequency-domain audio features",
+      "Cosine similarity comparison with a configurable authentication threshold",
+      "Local storage of registered voiceprints"
     ],
     "technicalHighlights": [
-      "Frequency-domain audio processing",
-      "Cosine similarity of extracted features",
-      "Configurable decision threshold"
+      "Audio preprocessing pipeline: amplitude normalization, overlapping frames, and Hamming windows",
+      "1,024-point Fast Fourier Transform for spectral feature extraction",
+      "Averaged spectral magnitudes used to generate normalized voiceprints",
+      "Cosine similarity between registered and newly recorded voiceprints",
+      "Configurable threshold for authentication decisions",
+      "Command-line registration / comparison workflow with local voiceprint persistence"
     ],
     "contributions": [
-      "Worked on audio processing and similarity-based voice verification in an academic project."
+      "Developed the recording and preprocessing pipeline for the university voice authentication prototype.",
+      "Implemented FFT-based voiceprint extraction and cosine similarity comparison.",
+      "Built command-line registration / authentication actions and local voiceprint storage."
     ],
     "status": "Academic project",
     "featured": false,
