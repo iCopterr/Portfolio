@@ -40,8 +40,8 @@ export default function Hero() {
 
         {/* Name */}
         <motion.h1 {...fadeUp(0.25)} className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-4 leading-tight break-words">
-          <span className="text-text-primary">Sorayot</span>{' '}
-          <span className="text-gradient">Udomkijkosol</span>
+          <span className="text-text-primary">Sorayut</span>{' '}
+          <span className="text-gradient">Udomkitkoson</span>
         </motion.h1>
 
         {/* Role */}
@@ -84,7 +84,8 @@ export default function Hero() {
             <Mail size={16} />
             Contact Me
           </a>
-          <a href="/resume.pdf" download="Sorayot-Udomkijkosol-Resume.pdf" className="btn-secondary"><Download size={16} aria-hidden="true" />Download Resume</a>
+          <a href="/resume.pdf" download="Sorayut-Udomkitkoson-Resume.pdf" className="btn-secondary"><Download size={16} aria-hidden="true" />Download Resume</a>
+          <a href="/cv.pdf" download="Sorayut-Udomkitkoson-CV.pdf" className="btn-secondary"><Download size={16} aria-hidden="true" />Download CV</a>
         </motion.div>
         <p className="text-sm text-text-secondary mt-6">Mahidol University · Year 4 · Expected graduation May 2027</p>
       </div>

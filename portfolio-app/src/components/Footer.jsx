@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="border-t border-bg-border py-8 px-6 text-center">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-text-muted text-sm font-mono">
-          © {new Date().getFullYear()} Sorayot Udomkijkosol
+          © {new Date().getFullYear()} Sorayut Udomkitkoson
         </p>
         <div className="flex items-center gap-2 text-text-muted text-sm">
           <span>Built with React + Tailwind</span>

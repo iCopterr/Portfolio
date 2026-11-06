@@ -45,7 +45,7 @@ export default function About() {
 
           <div className="space-y-5 text-text-secondary text-base leading-relaxed">
             <p>
-              I'm <span className="text-text-primary font-semibold">Sorayot Udomkijkosol</span>, a
+              I'm <span className="text-text-primary font-semibold">Sorayut Udomkitkoson</span>, a
               fourth-year ICT student at Mahidol University specializing in Software Engineering. I enjoy
               backend and full-stack software development. Through academic and personal projects,
               I’ve worked with Python, JavaScript, Node.js, Express.js, and relational databases to build practical applications.
