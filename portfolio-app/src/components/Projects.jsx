@@ -9,9 +9,9 @@ export default function Projects() {
   const visible = projects.filter(project => filter === 'All' || project.filter === filter)
 
   return (
-    <section id="projects" className="section-padding mx-auto">
-      <div className="section-heading projects-heading">
-        <h2>Selected Projects</h2>
+    <section id="projects" className="section-padding mx-auto space-scene projects-section">
+      <div className="section-heading split-heading" data-reveal="heading">
+        <div><p className="eyebrow section-kicker">Mission Archive</p><h2>Selected Projects</h2></div>
         <p>Full-stack web, automation, mobile, and game development. Open a project to see how it was built.</p>
       </div>
       <div className="project-toolbar">

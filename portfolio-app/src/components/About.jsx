@@ -2,22 +2,22 @@ import { GraduationCap, Cpu, Globe, Heart } from 'lucide-react'
 
 const highlights = [
   {
-    icon: <GraduationCap size={20} className="text-accent" />,
+    icon: <GraduationCap size={20} aria-hidden="true" />,
     label: 'Education',
     value: 'ICT Mahidol — Software Engineering Track (Year 4) · Expected May 2027',
   },
   {
-    icon: <Globe size={20} className="text-accent" />,
+    icon: <Globe size={20} aria-hidden="true" />,
     label: 'Focus',
     value: 'Full Stack Web · Software Engineer',
   },
   {
-    icon: <Cpu size={20} className="text-accent" />,
+    icon: <Cpu size={20} aria-hidden="true" />,
     label: 'Interests',
     value: 'Backend Development · Software Automation',
   },
   {
-    icon: <Heart size={20} className="text-accent" />,
+    icon: <Heart size={20} aria-hidden="true" />,
     label: 'Currently',
     value: 'Available from January 2027',
   },
@@ -25,12 +25,10 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="section-padding mx-auto">
-      <div className="grid gap-12 lg:grid-cols-2 items-center">
-        {/* Left – text */}
-        <div
-        >
-          <div className="section-heading"><h2>About Me</h2></div>
+    <section id="about" className="section-padding mx-auto space-scene about-section">
+      <div className="about-layout">
+        <div data-reveal="aside">
+          <div className="section-heading" data-reveal="heading"><p className="eyebrow section-kicker">Mission Control</p><h2>About Me</h2></div>
 
           <div className="space-y-5 text-text-secondary text-base leading-relaxed">
             <p>
@@ -60,27 +58,20 @@ export default function About() {
           </div>
         </div>
 
-        {/* Right – highlight cards */}
-        <div
-          className="grid gap-4"
-        >
-          {highlights.map(h => (
-            <div
-              key={h.label}
-              className="surface-panel p-4 flex items-start gap-4"
-            >
-              <div className="panel-icon">
-                {h.icon}
+        <aside className="surface-panel station-panel" aria-label="Developer profile" data-reveal="panel">
+          <div className="station-display" data-reveal aria-hidden="true"><i /><span>SU</span></div>
+          <dl className="station-data">
+            {highlights.map(highlight => (
+              <div key={highlight.label} className="station-row">
+                {highlight.icon}
+                <div>
+                  <dt className="eyebrow">{highlight.label}</dt>
+                  <dd>{highlight.value}</dd>
+                </div>
               </div>
-              <div>
-                <p className="text-text-muted text-xs font-mono uppercase tracking-widest mb-0.5">
-                  {h.label}
-                </p>
-                <p className="text-text-primary text-sm font-medium">{h.value}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   )
