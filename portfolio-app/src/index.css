@@ -86,7 +86,7 @@
 .desktop-nav a, .mobile-nav a { position: relative; color: rgb(var(--secondary)); }
 .desktop-nav a::after, .mobile-nav a::after { position: absolute; inset: auto 0 .24rem; height: 2px; background: currentColor; content: ''; opacity: 0; transform: scaleX(.45); transition: opacity var(--motion-quick), transform var(--motion-panel) var(--ease-out); }
 .desktop-nav a:is(:hover, :focus-visible, [aria-current]), .mobile-nav a:is(:hover, :focus-visible, [aria-current]) { color: rgb(var(--accent)); }
-.desktop-nav a:is(:hover, :focus-visible, [aria-current])::after, .mobile-nav a[aria-current]::after { opacity: 1; transform: scaleX(1); }
+.desktop-nav a:not([aria-current]):is(:hover, :focus-visible)::after, .mobile-nav a[aria-current]::after { opacity: 1; transform: scaleX(1); }
 .nav-tools { display: flex; align-items: center; gap: .65rem; }
 .nav-contact { padding-inline: .8rem; border: 1px solid rgb(var(--accent) / .34); color: rgb(var(--accent)); border-radius: .45rem; }
 .nav-contact:is(:hover, [aria-current]) { background: rgb(var(--accent) / .14); }
@@ -94,9 +94,11 @@
 .motion-toggle:hover { color: rgb(var(--accent)); }
 .motion-toggle > span { width: .44rem; height: .44rem; border-radius: 50%; background: rgb(var(--muted)); }
 .motion-toggle[aria-pressed='true'] > span { background: rgb(var(--accent)); box-shadow: 0 0 .7rem rgb(var(--accent) / .8); }
-.nav-toggle, .mobile-nav { display: none; }
+.nav-toggle, .mobile-navigation, .mobile-nav { display: none; }
+.motion-toggle:disabled { opacity: .75; cursor: default; }
+.nav-indicator { position: absolute; inset: auto 0 .24rem; height: 2px; border-radius: 2px; background: rgb(var(--accent)); box-shadow: 0 0 .8rem #84e3ff8c; }
 
-.hero {
+.hero { --flight-progress: 0;
   position: relative;
   isolation: isolate;
   background:
@@ -113,7 +115,7 @@
   left: 75%;
   width: clamp(21rem, 47vw, 49rem);
   aspect-ratio: 1;
-  transform: translate(calc(-50% + var(--pointer-x, 0px)), calc(-50% + var(--pointer-y, 0px) - var(--scene-drift, 0) * 100px));
+  transform: translate(calc(-50% + var(--pointer-x, 0px)), calc(-50% + var(--pointer-y, 0px) - var(--flight-progress) * 70px));
 }
 .planet-system::before {
   position: absolute; inset: 2%; border-radius: 50%; content: '';
@@ -156,7 +158,8 @@
 .hero-copy { display: flex; flex-direction: column; flex: 1; justify-content: center; align-items: flex-start; padding-block: calc(var(--header-height) + 2.75rem) 3rem; }
 .hero-role { display: flex; align-items: center; gap: .65rem; color: rgb(var(--accent)); }
 .hero h1 { font: 700 clamp(4rem, 8.5vw, 8.7rem)/.82 var(--display); letter-spacing: -.025em; margin: 1rem 0 1.4rem; }
-.hero h1 span { display: block; padding-bottom: .05em; color: #b8dcff; }
+.hero h1 > span { display: block; }
+.hero h1 > span:last-child { display: block; padding-bottom: .05em; color: #b8dcff; }
 .hero-intro { max-width: 29rem; font-size: clamp(1rem, 1.33vw, 1.125rem); line-height: 1.65; color: rgb(var(--secondary)); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
 .hero-availability { display: flex; align-items: center; gap: .6rem; margin-top: 1.2rem; color: rgb(var(--secondary)); font: 400 .75rem/1.5 var(--mono); }
@@ -183,7 +186,7 @@
 .project-filters button:hover { border-color: rgb(var(--accent) / .62); color: rgb(var(--accent)); }
 .project-filters button[aria-pressed='true'] { background: rgb(var(--accent)); border-color: rgb(var(--accent)); color: rgb(var(--background)); }
 .project-count, .project-status { color: rgb(var(--muted)); font: 400 .75rem/1.5 var(--mono); }
-.project-grid { display: grid; gap: clamp(.9rem, 1.6vw, 1.3rem); }
+.project-grid { position: relative; display: grid; gap: clamp(.9rem, 1.6vw, 1.3rem); }
 .project-card {
   position: relative;
   display: flex;
@@ -195,7 +198,7 @@
   border-radius: .78rem;
   background: linear-gradient(147deg, rgb(var(--panel)), rgb(var(--surface)) 64%, #080c1c);
   box-shadow: inset 0 1px #c0deff12;
-  transition: border-color var(--motion-quick), box-shadow var(--motion-panel), transform var(--motion-quick) var(--ease-out);
+  transition: border-color var(--motion-quick), box-shadow var(--motion-panel);
 }
 .project-card-featured { border-color: rgb(var(--accent) / .34); }
 .project-card:is(:hover, :focus-within) { border-color: rgb(var(--accent) / .7); box-shadow: 0 1rem 2rem #161c5659, inset 0 1px #c0deff19; }
@@ -273,7 +276,7 @@
 .skill-detail p { font-size: .91rem; line-height: 1.5; color: rgb(var(--secondary)); }
 
 .timeline { position: relative; margin-left: 1.35rem; border-left: 1px solid rgb(var(--line)); display: grid; gap: 1.35rem; }
-.timeline::before { position: absolute; inset: 0 auto 0 -1px; width: 1px; content: ''; background: linear-gradient(rgb(var(--accent)), rgb(var(--violet))); transform: scaleY(clamp(.17, calc(1 - var(--scene-drift, 0) * 1.5), 1)); transform-origin: top; box-shadow: 0 0 .9rem #8bc6ff; }
+.timeline::before { position: absolute; inset: 0 auto 0 -1px; width: 1px; content: ''; background: linear-gradient(rgb(var(--accent)), rgb(var(--violet))); transform: scaleY(var(--route-progress, 1)); transform-origin: top; box-shadow: 0 0 .9rem #8bc6ff; }
 .timeline-entry { position: relative; padding-left: clamp(1.8rem, 4vw, 3.5rem); }
 .timeline-point { position: absolute; top: 1.25rem; left: 0; transform: translateX(-50%); width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border: 1px solid rgb(var(--line)); border-radius: 50%; background: #10152b; color: rgb(var(--secondary)); transition: border-color var(--motion-panel), color var(--motion-panel), box-shadow var(--motion-panel); }
 .timeline-entry.in-view .timeline-point, .timeline-entry:focus-within .timeline-point { color: rgb(var(--accent)); border-color: rgb(var(--accent) / .75); box-shadow: 0 0 1rem rgb(var(--accent) / .44); }
@@ -302,8 +305,8 @@
 @media (min-width: 75rem) {
   .project-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .project-grid-all { grid-template-columns: repeat(12, minmax(0,1fr)); }
-  .project-grid-all .project-card { grid-column: span 3; }
-  .project-grid-all .project-card-featured { grid-column: span 6; }
+  .project-grid-all .project-slot { grid-column: span 3; }
+  .project-grid-all .project-slot-featured { grid-column: span 6; }
 }
 @media (max-width: 68rem) {
   .contact-links { grid-template-columns: 1fr; max-width: 30rem; }
@@ -313,12 +316,13 @@
   .desktop-nav, .nav-contact { display: none; }
   .nav-toggle { display: inline-flex; width: 2.75rem; justify-content: center; border: 1px solid rgb(var(--line)); border-radius: .4rem; }
   .nav-toggle:hover { border-color: rgb(var(--accent)); }
+  .mobile-navigation:not(:empty) { display: block; flex-basis: 100%; }
   .mobile-nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); flex-basis: 100%; gap: .25rem .75rem; padding: .35rem 0 .75rem; border-top: 1px solid rgb(var(--line)); }
   .mobile-nav a::after { right: 50%; }
   .hero h1 { font-size: clamp(3.25rem, 9.2vw, 6rem); }
 }
 @media (max-width: 51rem) {
-  .hero { background: linear-gradient(180deg, #070b1b 45%, rgb(var(--background))); }
+  .hero { --flight-progress: 0; background: linear-gradient(180deg, #070b1b 45%, rgb(var(--background))); }
   .hero-inner { min-height: 0; }
   .hero-art { height: clamp(17rem, 57vw, 27.5rem); }
   .hero-art::after { background: linear-gradient(0deg, #070b1b, transparent 34%); }
@@ -341,43 +345,53 @@
 
 :where(.hero-actions a, .nav-contact, .text-action, .contact-channel) svg { transition: transform var(--motion-panel) var(--ease-out); }
 
+.project-slot { min-width: 0; display: grid; }
+.hero-flight-spacer, .hero-flight { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orbital-viewport {
+  position: absolute;
+  top: 47%;
+  left: 75%;
+  width: clamp(23rem, 52vw, 57rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .5s;
+}
+.webgl-ready .orbital-viewport { opacity: 1; }
+.planet-system { transition: opacity .45s; }
+.webgl-ready .planet-system { opacity: 0; }
+.flight-halo {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  width: 14rem;
+  height: 14rem;
+  opacity: 0;
+  margin: -7rem 0 0 -7rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9bcfff34, #7b85ad10 42%, transparent 68%);
+  pointer-events: none;
+}
+.project-dialog[data-closing]::backdrop { opacity: 0; transition: opacity .28s ease-out; }
+body:has(.site-shell:not(.effects-paused)) .project-dialog[open]:not([data-closing])::backdrop { animation: backdrop-in var(--motion-panel) ease-out; }
+
+@media (max-width: 51rem) {
+  .orbital-viewport { top: 56%; left: 50%; width: clamp(19rem, 78vw, 33rem); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .site-shell:not(.effects-paused) .hero-copy > * { animation: flight-in 670ms var(--ease-out) both; }
-  .site-shell:not(.effects-paused) .hero-copy > :nth-child(2) { animation-delay: 80ms; }
-  .site-shell:not(.effects-paused) .hero-copy > :nth-child(3) { animation-delay: 150ms; }
-  .site-shell:not(.effects-paused) .hero-copy > :nth-child(n+4) { animation-delay: 205ms; }
-  .site-shell .hero:focus-within .hero-copy > * { animation: none; }
   .site-shell:not(.effects-paused) .hero-active .hero-planet::before { animation: rotate-clouds 34s ease-in-out infinite alternate; }
   .site-shell:not(.effects-paused) .hero-active .hero-moon { animation: moon-drift 10s ease-in-out infinite alternate; }
-  .site-shell:not(.effects-paused) .hero-active .hero-scroll svg { animation: moon-drift 2s ease-in-out infinite alternate; }
-  .site-shell:not(.effects-paused) .station-display.in-view > i { animation: station-spin 19s linear infinite; }
-  .site-shell:not(.effects-paused) .skills-console.in-view .skill-orbits i { animation: moon-drift 6s ease-in-out infinite alternate; }
-  .site-shell:not(.effects-paused) .contact-console.in-view .contact-radar span { animation: radar-turn 10s linear infinite; }
-  .site-shell:not(.effects-paused) .scenes-observed [data-reveal] { transition: opacity var(--motion-reveal), transform var(--motion-reveal) var(--ease-out); }
-  .site-shell:not(.effects-paused) .scenes-observed [data-reveal="heading"]:not(.in-view):not(:focus-within) { opacity: .75; transform: translateY(18px); }
-  .site-shell:not(.effects-paused) .scenes-observed [data-reveal="panel"]:not(.in-view):not(:focus-within) { opacity: .79; transform: scale(.975); }
-  .site-shell:not(.effects-paused) .scenes-observed [data-reveal="aside"]:not(.in-view):not(:focus-within) { opacity: .75; transform: translateX(-14px); }
-  .site-shell:not(.effects-paused) .scenes-observed [data-reveal="milestone"]:not(.in-view):not(:focus-within) { opacity: .78; transform: translateY(12px); }
-  .site-shell:not(.effects-paused) .project-grid, .site-shell:not(.effects-paused) .mobile-nav:not([hidden]), body:has(.site-shell:not(.effects-paused)) .project-dialog[open] { animation: flight-in var(--motion-panel) var(--ease-out); }
-  body:has(.site-shell:not(.effects-paused)) .project-dialog[open]::backdrop { animation: backdrop-in var(--motion-panel) ease-out; }
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .site-shell:not(.effects-paused) .project-card:hover { transform: perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-3px); }
-  .site-shell:not(.effects-paused) :where(.hero-actions a, .nav-contact, .text-action, .contact-channel):hover svg { transform: translate(2px, -2px); }
-}
-
-.effects-paused .planet-system, .effects-paused .space-scene::before, .effects-paused .timeline::before { --scene-drift: 0; --pointer-x: 0px; --pointer-y: 0px; }
-html:has(.effects-paused) { scroll-behavior: auto; }
+.effects-paused .planet-system, .effects-paused .space-scene::before, .effects-paused .timeline::before { --flight-progress: 0; --scene-drift: 0; --pointer-x: 0px; --pointer-y: 0px; --route-progress: 1; }
+html:has(.effects-paused) { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .planet-system, .space-scene::before, .timeline::before { --scene-drift: 0; --pointer-x: 0px; --pointer-y: 0px; }
+  html { scroll-behavior: auto !important; }
+  .planet-system, .space-scene::before, .timeline::before { --flight-progress: 0; --scene-drift: 0; --pointer-x: 0px; --pointer-y: 0px; --route-progress: 1; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-@keyframes flight-in { from { opacity: .72; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes backdrop-in { from { opacity: .5; } to { opacity: 1; } }
+@keyframes backdrop-in { from { opacity: .35; } to { opacity: 1; } }
 @keyframes rotate-clouds { from { transform: rotate(-35deg) translateX(-1%); } to { transform: rotate(-21deg) translateX(2%); } }
 @keyframes moon-drift { from { translate: 0 -3px; } to { translate: 0 4px; } }
-@keyframes station-spin { to { transform: rotate(342deg); } }
-@keyframes radar-turn { to { transform: rotate(360deg); } }

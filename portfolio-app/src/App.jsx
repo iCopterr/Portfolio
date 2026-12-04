@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
+import useMediaQuery from './animation/useMediaQuery'
+import useSpaceMotion from './animation/useSpaceMotion'
 import Experience from './components/Experience'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -11,35 +14,32 @@ import SectionDivider from './components/SectionDivider'
 
 export default function App() {
   const mainRef = useRef(null)
+  const flightRef = useRef({ x: 0, y: 0, travel: 0 })
   const [activeSection, setActiveSection] = useState('hero')
-  const [effectsEnabled, setEffectsEnabled] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [motionRequested, setMotionRequested] = useState(true)
+  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)', true)
+  const effectsEnabled = motionRequested && !prefersReducedMotion
+
+  useSpaceMotion(mainRef, flightRef, effectsEnabled)
 
   useEffect(() => {
     const main = mainRef.current
     const sections = [...main.querySelectorAll(':scope > section[id]')]
+    const header = document.querySelector('.site-header')
     let frame = 0
     let currentSection
 
     function updateScroll() {
       frame = 0
-      const headerHeight = document.querySelector('.site-header').offsetHeight
       const viewportHeight = window.innerHeight
-      const activationLine = headerHeight + viewportHeight * .24
-      const layout = sections.map(section => ({ section, top: section.getBoundingClientRect().top }))
-      const closest = layout.findLast(({ top }) => top <= activationLine) ?? layout[0]
+      const activationLine = header.offsetHeight + viewportHeight * .24
+      const closest = sections.findLast(section => section.getBoundingClientRect().top <= activationLine) ?? sections[0]
       const atBottom = window.scrollY > 0 && window.scrollY + viewportHeight >= document.documentElement.scrollHeight - 3
-      const nextSection = atBottom ? sections.at(-1).id : closest.section.id
+      const nextSection = atBottom ? sections.at(-1).id : closest.id
 
       if (nextSection !== currentSection) {
         currentSection = nextSection
         setActiveSection(nextSection)
-      }
-
-      if (effectsEnabled) {
-        for (const { section, top } of layout) {
-          const offset = Math.max(-1, Math.min(1, top / viewportHeight))
-          section.style.setProperty('--scene-drift', `${offset}`)
-        }
       }
     }
 
@@ -47,18 +47,13 @@ export default function App() {
       if (!frame) frame = requestAnimationFrame(updateScroll)
     }
 
-    const observer = 'IntersectionObserver' in window
-      ? new IntersectionObserver(entries => {
-        for (const { target, isIntersecting } of entries) {
-          target.classList.toggle('in-view', isIntersecting)
-        }
-      }, { rootMargin: '0px 0px -8% 0px' })
-      : null
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.classList.toggle('in-view', isIntersecting)
+      }
+    }, { rootMargin: '0px 0px -8% 0px' })
 
-    if (observer) {
-      main.classList.add('scenes-observed')
-      main.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element))
-    }
+    main.querySelectorAll('.timeline-entry').forEach(element => observer.observe(element))
 
     const resize = new ResizeObserver(requestUpdate)
     resize.observe(main)
@@ -69,34 +64,36 @@ export default function App() {
     return () => {
       cancelAnimationFrame(frame)
       resize.disconnect()
-      observer?.disconnect()
-      main.classList.remove('scenes-observed')
+      observer.disconnect()
       window.removeEventListener('scroll', requestUpdate)
       window.removeEventListener('resize', requestUpdate)
     }
-  }, [effectsEnabled])
+  }, [])
 
   return (
-    <div className={effectsEnabled ? 'site-shell' : 'site-shell effects-paused'}>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar
-        activeSection={activeSection}
-        effectsEnabled={effectsEnabled}
-        onToggleEffects={() => setEffectsEnabled(enabled => !enabled)}
-      />
-      <main id="main-content" ref={mainRef} tabIndex={-1}>
-        <Hero effectsEnabled={effectsEnabled} />
-        <Projects />
-        <SectionDivider />
-        <About />
-        <SectionDivider />
-        <Skills />
-        <SectionDivider />
-        <Experience />
-        <SectionDivider />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion={effectsEnabled ? 'never' : 'always'}>
+      <div className={effectsEnabled ? 'site-shell' : 'site-shell effects-paused'}>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Navbar
+          activeSection={activeSection}
+          effectsEnabled={effectsEnabled}
+          prefersReducedMotion={prefersReducedMotion}
+          onToggleEffects={() => setMotionRequested(enabled => !enabled)}
+        />
+        <main id="main-content" ref={mainRef} tabIndex={-1}>
+          <Hero effectsEnabled={effectsEnabled} flightRef={flightRef} />
+          <Projects effectsEnabled={effectsEnabled} />
+          <SectionDivider />
+          <About />
+          <SectionDivider />
+          <Skills />
+          <SectionDivider />
+          <Experience />
+          <SectionDivider />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   )
 }

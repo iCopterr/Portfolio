@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { AnimatePresence, LayoutGroup } from 'framer-motion'
 import { projects, projectFilters } from '../data/projects'
 import ProjectCard from './ProjectCard'
 import ProjectDetailModal from './ProjectDetailModal'
 
-export default function Projects() {
+export default function Projects({ effectsEnabled }) {
   const [filter, setFilter] = useState('All')
   const [selected, setSelected] = useState(null)
   const visible = projects.filter(project => filter === 'All' || project.filter === filter)
@@ -26,10 +27,16 @@ export default function Projects() {
           {visible.length} {visible.length === 1 ? 'project' : 'projects'} · {filter}
         </p>
       </div>
-      <div key={filter} className={filter === 'All' ? 'project-grid project-grid-all' : 'project-grid'}>
-        {visible.map(project => <ProjectCard key={project.id} project={project} onOpen={setSelected} />)}
-      </div>
-      {selected && <ProjectDetailModal key={selected.id} project={selected} onClose={() => setSelected(null)} />}
+      <LayoutGroup>
+        <div className={filter === 'All' ? 'project-grid project-grid-all' : 'project-grid'}>
+          <AnimatePresence initial={false} mode="popLayout">
+            {visible.map(project => <ProjectCard key={project.id} project={project} effectsEnabled={effectsEnabled} onOpen={setSelected} />)}
+          </AnimatePresence>
+        </div>
+      </LayoutGroup>
+      <AnimatePresence>
+        {selected && <ProjectDetailModal key={selected.id} project={selected} effectsEnabled={effectsEnabled} onClose={() => setSelected(null)} />}
+      </AnimatePresence>
     </section>
   )
 }

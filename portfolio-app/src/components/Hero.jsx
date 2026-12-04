@@ -1,28 +1,87 @@
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowDown, Download, ArrowUpRight, Orbit } from 'lucide-react'
+import { uiTransition } from '../animation/transitions'
+import useMediaQuery from '../animation/useMediaQuery'
 import GithubIcon from './GithubIcon'
+import SceneBoundary from './SceneBoundary'
 import Starfield from './Starfield'
 
-export default function Hero({ effectsEnabled }) {
+const OrbitalScene = lazy(() => import('./OrbitalScene'))
+
+export default function Hero({ effectsEnabled, flightRef }) {
+  const heroRef = useRef(null)
+  const [sceneStarted, setSceneStarted] = useState(false)
+  const [sceneVisible, setSceneVisible] = useState(false)
+  const [sceneReady, setSceneReady] = useState(false)
+  const [sceneFailed, setSceneFailed] = useState(false)
+  const compact = useMediaQuery('(max-width: 51rem)')
+
+  useEffect(() => {
+    let inView = false
+    function syncVisibility() {
+      const visible = inView && !document.hidden
+      setSceneVisible(visible)
+      if (visible) setSceneStarted(true)
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .18
+      syncVisibility()
+    }, { rootMargin: '-64px 0px 0px', threshold: [0, .18] })
+    observer.observe(heroRef.current)
+    document.addEventListener('visibilitychange', syncVisibility)
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', syncVisibility)
+    }
+  }, [])
+
+  const handleSceneFailure = useCallback(() => {
+    setSceneFailed(true)
+    setSceneReady(false)
+  }, [])
+
+  const use3D = effectsEnabled && !sceneFailed && sceneStarted && typeof window.WebGL2RenderingContext === 'function'
+  const show3D = use3D && sceneReady
+  const hover = effectsEnabled ? { y: -3 } : undefined
+  const press = effectsEnabled ? { scale: .97 } : undefined
+
   return (
-    <section id="hero" className="hero" aria-labelledby="hero-title">
-      <Starfield effectsEnabled={effectsEnabled} />
+    <section ref={heroRef} id="hero" className="hero" aria-labelledby="hero-title">
+      <Starfield effectsEnabled={effectsEnabled && !show3D} />
       <div className="hero-art" aria-hidden="true">
-        <div className="planet-system">
-          <div className="planet-orbit planet-orbit-outer" />
-          <div className="planet-orbit planet-orbit-back" />
-          <div className="hero-planet" />
-          <div className="planet-orbit planet-orbit-front" />
-          <div className="hero-moon" />
+        <div className="hero-flight-spacer">
+          <div className={show3D ? 'hero-flight webgl-ready' : 'hero-flight'}>
+            <div className="planet-system">
+              <div className="planet-orbit planet-orbit-outer" />
+              <div className="planet-orbit planet-orbit-back" />
+              <div className="hero-planet" />
+              <div className="planet-orbit planet-orbit-front" />
+              <div className="hero-moon" />
+            </div>
+            {use3D && (
+              <div className="orbital-viewport">
+                <SceneBoundary onFailure={handleSceneFailure}>
+                  <Suspense fallback={null}>
+                    <OrbitalScene flightRef={flightRef} running={sceneVisible} compact={compact} onReady={setSceneReady} onFailure={handleSceneFailure} />
+                  </Suspense>
+                </SceneBoundary>
+              </div>
+            )}
+          </div>
         </div>
       </div>
+      <div className="flight-halo" aria-hidden="true" />
       <div className="site-width hero-inner">
         <div className="hero-copy">
           <p className="eyebrow hero-role"><Orbit size={17} aria-hidden="true" /> Software Engineering Student</p>
-          <h1 id="hero-title">Sorayut <span>Udomkitkoson</span></h1>
+          <h1 id="hero-title"><span>Sorayut</span>{' '}<span>Udomkitkoson</span></h1>
           <p className="hero-intro">I build full-stack web apps, automate workflows with Python, and explore AI-assisted game development.</p>
           <div className="hero-actions">
-            <a id="hero-view-projects" className="btn-primary" href="#projects">View Projects <ArrowDown size={17} aria-hidden="true" /></a>
-            <a id="hero-contact" className="btn-secondary" href="#contact">Contact Me <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <motion.a id="hero-view-projects" className="btn-primary" href="#projects" whileHover={hover} whileTap={press} transition={uiTransition(effectsEnabled)}>View Projects <ArrowDown size={17} aria-hidden="true" /></motion.a>
+            <motion.a id="hero-contact" className="btn-secondary" href="#contact" whileHover={hover} whileTap={press} transition={uiTransition(effectsEnabled)}>Contact Me <ArrowUpRight size={17} aria-hidden="true" /></motion.a>
           </div>
           <p className="hero-availability"><span aria-hidden="true" /> Available from January 2027</p>
         </div>

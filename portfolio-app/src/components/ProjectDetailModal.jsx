@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { motion, useIsPresent } from 'framer-motion'
+import { uiTransition } from '../animation/transitions'
 import { X, ExternalLink } from 'lucide-react'
 
 function DetailList({ title, items }) {
   return <section><h3 className="text-lg font-semibold mb-3">{title}</h3><ul className="list-disc pl-5 space-y-2 text-sm text-text-secondary leading-relaxed">{items.map(item => <li key={item}>{item}</li>)}</ul></section>
 }
 
-export default function ProjectDetailModal({ project, onClose }) {
+export default function ProjectDetailModal({ project, onClose, effectsEnabled }) {
   const dialogRef = useRef(null)
+  const isPresent = useIsPresent()
   const [imageFailed, setImageFailed] = useState(false)
   useEffect(() => {
     const previousFocus = document.activeElement
@@ -30,7 +33,14 @@ export default function ProjectDetailModal({ project, onClose }) {
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
   }
   return createPortal(
-    <dialog onKeyDown={handleKeyDown} ref={dialogRef} aria-labelledby="project-title" aria-describedby="project-overview" className="project-dialog" onCancel={e => { e.preventDefault(); onClose() }} onClick={e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose() } }}>
+    <motion.dialog
+      data-lenis-prevent
+      data-closing={!isPresent || undefined}
+      initial={effectsEnabled ? { opacity: 0, y: 26, scale: .965 } : false}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={effectsEnabled ? { opacity: 0, y: 16, scale: .98 } : undefined}
+      transition={uiTransition(effectsEnabled, .29)}
+      onKeyDown={handleKeyDown} ref={dialogRef} aria-labelledby="project-title" aria-describedby="project-overview" className="project-dialog" onCancel={e => { e.preventDefault(); onClose() }} onClick={e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose() } }}>
       <div className="sticky top-0 z-10 flex items-start justify-between gap-4 p-6 border-b border-bg-border bg-bg-card">
         <div><p className="text-xs text-accent mb-2">{project.category} · {project.status}</p><h2 id="project-title" className="text-xl md:text-2xl font-bold">{project.title}</h2></div>
         <button autoFocus onClick={onClose} className="dialog-close shrink-0" aria-label="Close project details"><X size={22} aria-hidden="true" /></button>
@@ -45,6 +55,6 @@ export default function ProjectDetailModal({ project, onClose }) {
         {project.developmentApproach && <section className="surface-panel p-5"><h3 className="font-semibold mb-2">Development Approach</h3><p className="text-sm text-text-secondary leading-relaxed">{project.developmentApproach}</p></section>}
         {(project.githubUrl || project.demoUrl) && <div className="flex flex-wrap gap-3">{project.githubUrl && <a className="btn-secondary" href={project.githubUrl} target="_blank" rel="noreferrer">View Code <ExternalLink size={15} aria-hidden="true" /></a>}{project.demoUrl && <a className="btn-primary" href={project.demoUrl} target="_blank" rel="noreferrer">{project.demoLabel} <ExternalLink size={15} aria-hidden="true" /></a>}</div>}
       </div>
-    </dialog>, document.body
+    </motion.dialog>, document.body
   )
 }

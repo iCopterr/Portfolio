@@ -102,9 +102,9 @@ export default function Starfield({ effectsEnabled }) {
     resizeCanvas()
 
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+      visible = entry.intersectionRatio >= .18
       syncAnimation()
-    })
+    }, { rootMargin: '-64px 0px 0px', threshold: [0, .18] })
     observer.observe(hero)
     reducedMotion.addEventListener('change', syncAnimation)
     document.addEventListener('visibilitychange', syncAnimation)
