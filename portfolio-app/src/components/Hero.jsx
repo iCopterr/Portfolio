@@ -4,11 +4,11 @@ import GithubIcon from './GithubIcon'
 export default function Hero() {
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
-      <picture className="hero-image">
-        <source media="(max-width: 640px)" srcSet="/field-at-night-mobile.webp" />
-        <img src="/field-at-night.webp" width="1536" height="1024" alt="" fetchPriority="high" />
-      </picture>
-      <div className="hero-scrim" />
+      <div className="hero-art" aria-hidden="true">
+        <div className="hero-orbit" />
+        <div className="hero-orbit hero-orbit-secondary" />
+        <div className="hero-ring"><span className="hero-ring-core" /></div>
+      </div>
       <div className="site-width hero-inner">
         <div className="hero-copy">
           <p className="eyebrow hero-role">Software Engineering Student</p>

@@ -7,9 +7,9 @@ export default function ProjectCard({ project, onOpen }) {
   const extraTechnologies = project.technologies.length - 4
 
   return (
-    <article className="project-card">
+    <article className={project.featured ? 'project-card project-card-featured' : 'project-card'}>
       <div className="project-card-header">
-        <span className="panel-icon"><Icon size={23} aria-hidden="true" /></span>
+        <span className="project-symbol" aria-hidden="true"><Icon size={28} /></span>
         {project.metric && <span className="project-metric">{project.metric}</span>}
       </div>
       <div>

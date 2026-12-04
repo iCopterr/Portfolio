@@ -26,7 +26,7 @@ export default function Projects() {
           {visible.length} {visible.length === 1 ? 'project' : 'projects'} · {filter}
         </p>
       </div>
-      <div key={filter} className="project-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div key={filter} className={filter === 'All' ? 'project-grid project-grid-all' : 'project-grid'}>
         {visible.map(project => <ProjectCard key={project.id} project={project} onOpen={setSelected} />)}
       </div>
       {selected && <ProjectDetailModal key={selected.id} project={selected} onClose={() => setSelected(null)} />}

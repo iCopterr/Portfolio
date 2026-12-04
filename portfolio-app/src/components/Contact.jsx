@@ -9,7 +9,7 @@ const contactLinks = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="section-padding mx-auto">
+    <section id="contact" className="section-padding contact-section mx-auto">
       <div className="section-heading">
         <h2>Get in Touch</h2>
         <p>I’m available from January 2027 for internships and software development opportunities.</p>
