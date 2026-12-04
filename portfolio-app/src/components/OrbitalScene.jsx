@@ -77,7 +77,13 @@ function makeDust(count) {
   return positions
 }
 
-function FlightScene({ flightRef, onReady, onFailure, compact }) {
+const cameraPresets = {
+  orbit: { x: 0, y: 0, z: 9.8, tilt: .1, yaw: 0, bank: -.28 },
+  rings: { x: 2.3, y: -.6, z: 8.2, tilt: -.36, yaw: .62, bank: .48 },
+  clouds: { x: -.85, y: .75, z: 6.4, tilt: .25, yaw: -.4, bank: -.59 },
+}
+
+function FlightScene({ flightRef, onReady, onFailure, compact, cameraView }) {
   const worldRef = useRef(null)
   const surfaceRef = useRef(null)
   const moonOrbitRef = useRef(null)
@@ -103,14 +109,16 @@ function FlightScene({ flightRef, onReady, onFailure, compact }) {
   useFrame(({ camera }, frameDelta) => {
     const delta = Math.min(frameDelta, .05)
     const { x, y, travel } = flightRef.current
-    camera.position.x = MathUtils.damp(camera.position.x, x * .62 + travel * .85, 6, delta)
-    camera.position.y = MathUtils.damp(camera.position.y, -y * .42 + travel * .52, 6, delta)
-    camera.position.z = MathUtils.damp(camera.position.z, 9.8 - travel * 1.7, 6, delta)
+    const view = cameraPresets[cameraView]
+    camera.position.x = MathUtils.damp(camera.position.x, view.x + x * .62 + travel * .85, 4.8, delta)
+    camera.position.y = MathUtils.damp(camera.position.y, view.y - y * .42 + travel * .52, 4.8, delta)
+    camera.position.z = MathUtils.damp(camera.position.z, view.z - travel * 1.35, 4.8, delta)
     camera.lookAt(0, 0, 0)
 
     worldRef.current.position.y = travel * .68
-    worldRef.current.rotation.x = .1 + y * .16 - travel * .26
-    worldRef.current.rotation.y = x * .22 + travel * .36
+    worldRef.current.rotation.x = MathUtils.damp(worldRef.current.rotation.x, view.tilt + y * .16 - travel * .26, 4.8, delta)
+    worldRef.current.rotation.y = MathUtils.damp(worldRef.current.rotation.y, view.yaw + x * .22 + travel * .36, 4.8, delta)
+    worldRef.current.rotation.z = MathUtils.damp(worldRef.current.rotation.z, view.bank, 4.8, delta)
     surfaceRef.current.rotation.y += delta * .18
     moonOrbitRef.current.rotation.y += delta * .37
     dustRef.current.rotation.z -= delta * .034
@@ -144,7 +152,7 @@ function FlightScene({ flightRef, onReady, onFailure, compact }) {
   )
 }
 
-export default function OrbitalScene({ flightRef, running, compact, onReady, onFailure }) {
+export default function OrbitalScene({ flightRef, running, compact, onReady, onFailure, cameraView }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 9.8], fov: 34, near: .1, far: 30 }}
@@ -153,7 +161,7 @@ export default function OrbitalScene({ flightRef, running, compact, onReady, onF
       gl={{ alpha: true, antialias: !compact, powerPreference: 'low-power' }}
       fallback={null}
     >
-      <FlightScene flightRef={flightRef} onReady={onReady} onFailure={onFailure} compact={compact} />
+      <FlightScene cameraView={cameraView} flightRef={flightRef} onReady={onReady} onFailure={onFailure} compact={compact} />
     </Canvas>
   )
 }

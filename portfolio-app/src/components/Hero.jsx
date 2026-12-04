@@ -9,8 +9,15 @@ import Starfield from './Starfield'
 
 const OrbitalScene = lazy(() => import('./OrbitalScene'))
 
+const cameraViews = [
+  { id: 'orbit', label: 'Orbit', description: 'See the full planet, its rings, and its moon.' },
+  { id: 'rings', label: 'Ring pass', description: 'Swing alongside the rings for a low-angle view.' },
+  { id: 'clouds', label: 'Cloud tops', description: 'Move in close to the planet’s moving cloud bands.' },
+]
+
 export default function Hero({ effectsEnabled, flightRef }) {
   const heroRef = useRef(null)
+  const [cameraView, setCameraView] = useState('orbit')
   const [sceneStarted, setSceneStarted] = useState(false)
   const [sceneVisible, setSceneVisible] = useState(false)
   const [sceneReady, setSceneReady] = useState(false)
@@ -49,7 +56,7 @@ export default function Hero({ effectsEnabled, flightRef }) {
   const press = effectsEnabled ? { scale: .97 } : undefined
 
   return (
-    <section ref={heroRef} id="hero" className="hero" aria-labelledby="hero-title">
+    <section ref={heroRef} id="hero" className="hero" data-camera-view={cameraView} aria-labelledby="hero-title">
       <Starfield effectsEnabled={effectsEnabled && !show3D} />
       <div className="hero-art" aria-hidden="true">
         <div className="hero-flight-spacer">
@@ -65,7 +72,7 @@ export default function Hero({ effectsEnabled, flightRef }) {
               <div className="orbital-viewport">
                 <SceneBoundary onFailure={handleSceneFailure}>
                   <Suspense fallback={null}>
-                    <OrbitalScene flightRef={flightRef} running={sceneVisible} compact={compact} onReady={setSceneReady} onFailure={handleSceneFailure} />
+                    <OrbitalScene cameraView={cameraView} flightRef={flightRef} running={sceneVisible} compact={compact} onReady={setSceneReady} onFailure={handleSceneFailure} />
                   </Suspense>
                 </SceneBoundary>
               </div>
@@ -84,6 +91,26 @@ export default function Hero({ effectsEnabled, flightRef }) {
             <motion.a id="hero-contact" className="btn-secondary" href="#contact" whileHover={hover} whileTap={press} transition={uiTransition(effectsEnabled)}>Contact Me <ArrowUpRight size={17} aria-hidden="true" /></motion.a>
           </div>
           <p className="hero-availability"><span aria-hidden="true" /> Available from January 2027</p>
+        </div>
+        <div className="orbit-console" aria-labelledby="orbit-controls-title">
+          <h2 id="orbit-controls-title"><Orbit size={19} aria-hidden="true" /> Explore the planet</h2>
+          <div className="orbit-presets" role="group" aria-label="Planet camera angle">
+            {cameraViews.map(({ id, label }) => (
+              <motion.button
+                key={id}
+                type="button"
+                aria-pressed={cameraView === id}
+                onClick={() => setCameraView(id)}
+                whileTap={press}
+                transition={uiTransition(effectsEnabled)}
+              >
+                {label}
+              </motion.button>
+            ))}
+          </div>
+          <p className="orbit-description" role="status">
+            {cameraViews.find(view => view.id === cameraView).description}
+          </p>
         </div>
         <div className="hero-footer">
           <a className="hero-scroll" href="#projects"><ArrowDown size={15} aria-hidden="true" /> Scroll to explore</a>
