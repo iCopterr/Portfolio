@@ -1,24 +1,23 @@
-import { motion } from 'framer-motion'
 import { GraduationCap, Cpu, Globe, Heart } from 'lucide-react'
 
 const highlights = [
   {
-    icon: <GraduationCap size={20} className="text-accent-violet" />,
+    icon: <GraduationCap size={20} className="text-accent" />,
     label: 'Education',
     value: 'ICT Mahidol — Software Engineering Track (Year 4) · Expected May 2027',
   },
   {
-    icon: <Globe size={20} className="text-accent-cyan" />,
+    icon: <Globe size={20} className="text-accent" />,
     label: 'Focus',
     value: 'Full Stack Web · Software Engineer',
   },
   {
-    icon: <Cpu size={20} className="text-accent-pink" />,
+    icon: <Cpu size={20} className="text-accent" />,
     label: 'Interests',
     value: 'Backend Development · Software Automation',
   },
   {
-    icon: <Heart size={20} className="text-rose-400" />,
+    icon: <Heart size={20} className="text-accent" />,
     label: 'Currently',
     value: 'Available from January 2027',
   },
@@ -26,22 +25,12 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="section-padding max-w-6xl mx-auto">
+    <section id="about" className="section-padding mx-auto">
       <div className="grid gap-12 lg:grid-cols-2 items-center">
         {/* Left – text */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+        <div
         >
-          <p className="font-mono text-accent-violet text-sm tracking-widest uppercase mb-3">
-            Who I am
-          </p>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-text-primary mb-6">
-            About Me
-          </h2>
-          <div className="w-16 h-1 rounded-full bg-gradient-to-r from-accent-purple to-accent-pink mb-8" />
+          <div className="section-heading"><h2>About Me</h2></div>
 
           <div className="space-y-5 text-text-secondary text-base leading-relaxed">
             <p>
@@ -52,10 +41,10 @@ export default function About() {
             </p>
             <p>
               My projects include a{' '}
-              <span className="text-accent-violet">full-stack e-commerce platform</span> with
+              <span className="text-accent">full-stack e-commerce platform</span> with
               authentication and admin systems, a{' '}
-              <span className="text-accent-cyan">Flutter-based fitness app</span>, and a{' '}
-              <span className="text-accent-pink">Python-based voice authentication system</span>{' '}
+              <span className="text-accent">Flutter-based fitness app</span>, and a{' '}
+              <span className="text-accent">Python-based voice authentication system</span>{' '}
               involving signal processing.
             </p>
             <p>
@@ -69,26 +58,18 @@ export default function About() {
               I’m looking for opportunities to contribute to real software projects, improve my engineering skills, and learn from experienced developers.
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Right – highlight cards */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.15 }}
+        <div
           className="grid gap-4"
         >
-          {highlights.map((h, i) => (
-            <motion.div
+          {highlights.map(h => (
+            <div
               key={h.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
-              className="glass rounded-xl p-4 flex items-start gap-4 hover:border-accent-violet/30 transition-all duration-300 group"
+              className="surface-panel p-4 flex items-start gap-4"
             >
-              <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-bg-border flex items-center justify-center group-hover:bg-accent-purple/10 transition-colors duration-300">
+              <div className="panel-icon">
                 {h.icon}
               </div>
               <div>
@@ -97,9 +78,9 @@ export default function About() {
                 </p>
                 <p className="text-text-primary text-sm font-medium">{h.value}</p>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

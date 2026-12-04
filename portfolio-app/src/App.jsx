@@ -1,4 +1,3 @@
-import { MotionConfig } from 'framer-motion'
 import Experience from './components/Experience'
 import Navbar         from './components/Navbar'
 import Hero           from './components/Hero'
@@ -11,13 +10,12 @@ import SectionDivider from './components/SectionDivider'
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user"><div className="min-h-screen bg-bg-primary">
+    <div className="min-h-screen bg-bg-primary">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Hero />
-        <SectionDivider />
         <Projects />
         <SectionDivider />
         <Experience />
@@ -30,6 +28,6 @@ export default function App() {
       </main>
 
       <Footer />
-    </div></MotionConfig>
+    </div>
   )
 }
