@@ -1,87 +1,92 @@
-import { useId, useRef, useState } from 'react'
-import { AnimatePresence, motion, useIsPresent } from 'framer-motion'
-import { ArrowUpRight, Menu, Orbit, X } from 'lucide-react'
-import { uiTransition } from '../animation/transitions'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Menu, X } from 'lucide-react'
 
 const links = [
-  { label: 'Home', href: 'hero' },
-  { label: 'Projects', href: 'projects' },
-  { label: 'About', href: 'about' },
-  { label: 'Skills', href: 'skills' },
-  { label: 'Timeline', href: 'experience' },
-  { label: 'Contact', href: 'contact' },
+  { label: 'Home',     href: '#hero'     },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills',   href: '#skills'   },
+  { label: 'About',    href: '#about'    },
+  { label: 'Contact',  href: '#contact'  },
 ]
 
-function MobileLinks({ children, effectsEnabled }) {
-  const isPresent = useIsPresent()
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen]         = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <motion.ul
-      className="mobile-nav"
-      inert={!isPresent}
-      initial={effectsEnabled ? { opacity: 0, y: -8 } : false}
-      animate={{ opacity: 1, y: 0 }}
-      exit={effectsEnabled ? { opacity: 0, y: -6 } : undefined}
-      transition={uiTransition(effectsEnabled, .19)}
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+        scrolled ? 'glass border-b border-bg-border py-3' : 'py-5'
+      }`}
     >
-      {children}
-    </motion.ul>
-  )
-}
-
-export default function Navbar({ activeSection, effectsEnabled, prefersReducedMotion, onToggleEffects }) {
-  const [open, setOpen] = useState(false)
-  const toggleRef = useRef(null)
-  const indicatorId = useId()
-
-  function handleKeyDown(event) {
-    if (event.key !== 'Escape' || !open) return
-    setOpen(false)
-    toggleRef.current.focus()
-  }
-
-  function navLink({ label, href }, desktop = false) {
-    const current = activeSection === href
-    return (
-      <li key={href}>
-        <a href={`#${href}`} aria-current={current ? 'location' : undefined} onClick={() => setOpen(false)}>
-          {label}
-          {desktop && current && <motion.span className="nav-indicator" layoutId={effectsEnabled ? indicatorId : undefined} transition={uiTransition(effectsEnabled, .31)} aria-hidden="true" />}
+      <nav className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        {/* Logo */}
+        <a href="#hero" className="font-mono text-accent-violet font-semibold text-lg tracking-tight select-none">
+          &lt;SU /&gt;
         </a>
-      </li>
-    )
-  }
 
-  return (
-    <header className={open ? 'site-header site-header-open' : 'site-header'} onKeyDown={handleKeyDown}>
-      <nav className="site-width site-nav" aria-label="Main navigation">
-        <a href="#hero" className="nav-brand" onClick={() => setOpen(false)} aria-label="Sorayut Udomkitkoson, home" aria-current={activeSection === 'hero' ? 'location' : undefined}>
-          <span className="brand-mark"><Orbit size={20} aria-hidden="true" /></span>
-          <span aria-hidden="true">SORAYUT</span>
-        </a>
-        <ul className="desktop-nav">{links.slice(1, -1).map(link => navLink(link, true))}</ul>
-        <div className="nav-tools">
-          <button type="button" className="motion-toggle" aria-pressed={effectsEnabled} disabled={prefersReducedMotion} onClick={onToggleEffects} aria-label="Motion effects">Motion {effectsEnabled ? 'on' : 'off'}<span aria-hidden="true" /></button>
-          <a className="nav-contact" href="#contact" aria-current={activeSection === 'contact' ? 'location' : undefined}>Contact <ArrowUpRight size={16} aria-hidden="true" /></a>
-          <motion.button
-            id="nav-menu-toggle"
-            className="nav-toggle"
-            ref={toggleRef}
-            type="button"
-            onClick={() => setOpen(value => !value)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            whileTap={effectsEnabled ? { scale: .91 } : undefined}
-          >
-            {open ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
-          </motion.button>
-        </div>
-        <div className="mobile-navigation" id="mobile-navigation">
-          <AnimatePresence initial={false}>
-            {open && <MobileLinks key="menu" effectsEnabled={effectsEnabled}>{links.map(link => navLink(link))}</MobileLinks>}
-          </AnimatePresence>
-        </div>
+        {/* Desktop links */}
+        <ul className="hidden md:flex items-center gap-6">
+          {links.map(l => (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                className="text-text-secondary hover:text-text-primary text-sm font-medium transition-colors duration-200 relative group"
+              >
+                {l.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent-violet group-hover:w-full transition-all duration-300" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Mobile hamburger */}
+        <button
+          id="nav-menu-toggle"
+          className="md:hidden text-text-secondary hover:text-text-primary transition-colors"
+          onClick={() => setOpen(o => !o)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </nav>
+
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            id="mobile-navigation"
+            className="md:hidden overflow-hidden bg-bg-secondary border-b border-bg-border"
+          >
+            <ul className="flex flex-col px-6 py-4 gap-4">
+              {links.map(l => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="block text-text-secondary hover:text-text-primary text-sm font-medium transition-colors"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

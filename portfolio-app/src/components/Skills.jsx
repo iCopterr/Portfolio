@@ -1,107 +1,142 @@
-import { useState } from 'react'
-import { Terminal, Server, MonitorSmartphone, Database, Wrench, Workflow } from 'lucide-react'
+import { motion } from 'framer-motion'
 
 const skillGroups = [
   {
-    label: 'Programming Languages', Icon: Terminal, skills: {
-      Python: 'Scripting, signal processing, computer vision, and automation.',
-      JavaScript: 'Application logic for the browser and server.',
-      Java: 'Object-oriented programming and general-purpose applications.',
-      Luau: 'Typed scripting for Roblox client and server systems.',
-      Dart: 'The language used to build applications with Flutter.',
-      SQL: 'Querying and organizing relational data.',
-      C: 'Low-level, procedural programming.',
-      'HTML / CSS': 'Semantic structure, styles, and responsive layouts.',
-      'Windows Batch Scripting': 'Automating Windows setup and configuration tasks.',
-    },
+    "label": "Programming Languages",
+    "icon": "⌨",
+    "color": "from-violet-500 to-purple-600",
+    "skills": [
+      "Python",
+      "JavaScript",
+      "Java",
+      "Luau",
+      "Dart",
+      "SQL",
+      "C",
+      "HTML / CSS",
+      "Windows Batch Scripting"
+    ]
   },
   {
-    label: 'Backend', Icon: Server, skills: {
-      'Node.js': 'Running JavaScript on the server.',
-      'Express.js': 'Routing and middleware for Node.js web applications.',
-      Flask: 'A lightweight framework for Python web applications.',
-      'REST API Development': 'Designing HTTP endpoints for application data and actions.',
-    },
+    "label": "Backend",
+    "icon": "⚙",
+    "color": "from-emerald-500 to-teal-500",
+    "skills": [
+      "Node.js",
+      "Express.js",
+      "Flask",
+      "REST API Development"
+    ]
   },
   {
-    label: 'Frontend / Mobile', Icon: MonitorSmartphone, skills: {
-      React: 'Building interactive user interfaces from components.',
-      Flutter: 'Building cross-platform mobile interfaces.',
-      'HTML / CSS': 'Page structure and responsive presentation.',
-      'Tailwind CSS': 'Composing interface styles with utility classes.',
-    },
+    "label": "Frontend / Mobile",
+    "icon": "◇",
+    "color": "from-blue-500 to-cyan-500",
+    "skills": [
+      "React",
+      "Flutter",
+      "HTML / CSS",
+      "Tailwind CSS"
+    ]
   },
   {
-    label: 'Databases', Icon: Database, skills: {
-      MySQL: 'A relational database server used in the e-commerce project.',
-      SQLite: 'An embedded relational database stored in a local file.',
-    },
+    "label": "Databases",
+    "icon": "▤",
+    "color": "from-orange-500 to-rose-500",
+    "skills": [
+      "MySQL",
+      "SQLite"
+    ]
   },
   {
-    label: 'Development Tools', Icon: Wrench, skills: {
-      Git: 'Version control for source code.',
-      GitHub: 'Repository hosting and collaboration.',
-      'Roblox Studio': 'Creating and testing Roblox experiences.',
-      Rojo: 'Syncing Roblox project source with Studio.',
-      'VS Code': 'Editing and debugging source code.',
-      Vercel: 'Hosting and deploying web applications.',
-    },
+    "label": "Development Tools",
+    "icon": "⌘",
+    "color": "from-pink-500 to-fuchsia-600",
+    "skills": [
+      "Git",
+      "GitHub",
+      "Roblox Studio",
+      "Rojo",
+      "VS Code",
+      "Vercel"
+    ]
   },
   {
-    label: 'Automation / Other', Icon: Workflow, skills: {
-      OpenCV: 'Computer vision and image processing.',
-      NumPy: 'Numerical operations on arrays in Python.',
-      PyAutoGUI: 'Automating desktop input and interaction with Python.',
-      PyDirectInput: 'Sending keyboard and mouse input on Windows.',
-      Tkinter: 'Creating desktop interfaces in Python.',
-      'Windows Troubleshooting': 'Diagnosing software and device issues.',
-      'AI-Assisted Development': 'Using AI tools to support software development.',
-    },
-  },
+    "label": "Automation / Other",
+    "icon": "↻",
+    "color": "from-violet-500 to-blue-500",
+    "skills": [
+      "OpenCV",
+      "NumPy",
+      "PyAutoGUI",
+      "PyDirectInput",
+      "Tkinter",
+      "Windows Troubleshooting",
+      "AI-Assisted Development"
+    ]
+  }
 ]
 
-export default function Skills() {
-  const [groupIndex, setGroupIndex] = useState(0)
-  const [selected, setSelected] = useState(null)
-  const group = skillGroups[groupIndex]
-  const technologies = Object.keys(group.skills)
-  const current = selected ?? technologies[0]
-  const Icon = group.Icon
-
-  function changeGroup(index) {
-    setGroupIndex(index)
-    setSelected(null)
-  }
-
+function SkillBadge({ name, delay }) {
   return (
-    <section id="skills" className="section-padding mx-auto space-scene skills-section">
-      <div className="section-heading split-heading" data-reveal="heading">
-        <div><p className="eyebrow section-kicker">Technology Galaxy</p><h2>Skills</h2></div>
-        <p>Explore a category, then select a technology to see what it’s used for.</p>
-      </div>
-      <div className="skills-console surface-panel" data-reveal="panel">
-        <div className="skill-categories" role="group" aria-label="Technology categories">
-          {skillGroups.map(({ label, Icon: CategoryIcon }, index) => (
-            <button key={label} type="button" onClick={() => changeGroup(index)} aria-pressed={groupIndex === index} aria-controls="skill-constellation">
-              <CategoryIcon size={18} aria-hidden="true" /> {label}
-            </button>
-          ))}
-        </div>
-        <div className="skill-constellation" id="skill-constellation">
-          <div className="skill-orbits" aria-hidden="true"><span /><span /><span /><i /></div>
-          <div className="skill-category-title"><span className="panel-icon"><Icon size={22} aria-hidden="true" /></span><h3>{group.label}</h3></div>
-          <div className="skill-nodes" role="group" aria-label={`${group.label} technologies`}>
-            {technologies.map(name => (
-              <button key={name} type="button" aria-pressed={current === name} aria-controls="skill-detail" onClick={() => setSelected(name)} onPointerEnter={event => { if (event.pointerType === 'mouse') setSelected(name) }}>
-                <span aria-hidden="true" />{name}
-              </button>
-            ))}
-          </div>
-          <div className="skill-detail" id="skill-detail" aria-live="polite" aria-atomic="true">
-            <h4>{current}</h4>
-            <p>{group.skills[current]}</p>
-          </div>
-        </div>
+    <motion.span
+      initial={{ opacity: 0, scale: 0.85 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay }}
+      whileHover={{ scale: 1.07 }}
+      className="inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium text-text-primary border border-bg-border bg-bg-card hover:border-accent-violet/40 hover:text-accent-violet transition-all duration-200 cursor-default"
+    >
+      {name}
+    </motion.span>
+  )
+}
+
+export default function Skills() {
+  return (
+    <section id="skills" className="section-padding max-w-6xl mx-auto">
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="mb-14 text-center"
+      >
+        <p className="font-mono text-accent-violet text-sm tracking-widest uppercase mb-3">
+          What I work with
+        </p>
+        <h2 className="text-4xl md:text-5xl font-extrabold text-text-primary mb-4">Skills</h2>
+        <div className="mx-auto mt-6 w-16 h-1 rounded-full bg-gradient-to-r from-accent-purple to-accent-pink" />
+      </motion.div>
+
+      {/* Groups */}
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((group, gi) => (
+          <motion.div
+            key={group.label}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.55, delay: gi * 0.1 }}
+            className="glass rounded-2xl p-6 hover:border-accent-violet/30 transition-all duration-300"
+          >
+            {/* Group header */}
+            <div className="flex items-center gap-3 mb-5">
+              <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-gradient-to-br ${group.color} shadow-glow-sm`}>
+                {group.icon}
+              </div>
+              <h3 className="text-text-primary font-semibold">{group.label}</h3>
+            </div>
+
+            {/* Badges */}
+            <div className="flex flex-wrap gap-2">
+              {group.skills.map((s, si) => (
+                <SkillBadge key={s} name={s} delay={gi * 0.08 + si * 0.05} />
+              ))}
+            </div>
+          </motion.div>
+        ))}
       </div>
     </section>
   )
