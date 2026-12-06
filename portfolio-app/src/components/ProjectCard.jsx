@@ -1,26 +1,19 @@
-import { motion } from 'framer-motion'
-import { ShoppingCart, ScanLine, PawPrint, Recycle, Activity, AudioLines, ArrowUpRight } from 'lucide-react'
-const icons = { ShoppingCart, ScanLine, PawPrint, Recycle, Activity, AudioLines }
+import { ArrowUpRight, Plus } from 'lucide-react'
+import ProjectVisual from './ProjectVisual'
 
 export default function ProjectCard({ project, onOpen, index }) {
-  const Icon = icons[project.icon]
-  return (
-    <motion.article initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.04 }} className={`glass rounded-2xl overflow-hidden flex flex-col shadow-card ${project.featured ? 'border-accent-violet/40' : ''}`}>
-      <div className={`h-1 bg-gradient-to-r ${project.featured ? 'from-accent-purple to-accent-pink' : 'from-accent-purple/40 to-accent-cyan/30'}`} />
-      <div className="p-6 flex flex-col flex-1 gap-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="w-11 h-11 rounded-xl bg-accent-purple/10 text-accent-violet flex items-center justify-center"><Icon size={23} aria-hidden="true" /></div>
-          {project.metric ? <span className="rounded-full border border-accent-violet/40 bg-accent-purple/15 px-3 py-1 text-sm text-violet-200 font-semibold">{project.metric}</span> : project.featured && <span className="text-xs font-mono uppercase tracking-widest text-accent-violet">Featured</span>}
-        </div>
-        <div><p className="text-xs text-text-secondary mb-2">{project.category}</p><h3 className="text-lg font-bold leading-snug">{project.title}</h3></div>
-        <p className="text-sm text-text-secondary leading-relaxed flex-1">{project.shortDescription}</p>
-        <div className="flex flex-wrap gap-2">{project.technologies.slice(0, 4).map(t => <span className="tech-badge" key={t}>{t}</span>)}{project.technologies.length > 4 && <span className="tech-badge">+{project.technologies.length - 4}</span>}</div>
-        <p className="text-xs text-text-secondary">{project.status}</p>
-        <div className="flex flex-wrap items-center gap-3 border-t border-bg-border pt-4">
-          <button className="btn-primary" onClick={() => onOpen(project)} aria-label={`View details: ${project.title}`}>View Details <ArrowUpRight size={15} aria-hidden="true" /></button>
-          {project.demoUrl && <a className="text-sm font-medium text-violet-300 hover:text-white" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${project.demoLabel}: ${project.title} (opens in a new tab)`}>{project.demoLabel} ↗</a>}
-        </div>
-      </div>
-    </motion.article>
-  )
+  const [name, subtitle] = project.title.split(' — ')
+  return <article className={`project-entry ${project.featured ? `featured-project featured-${project.id}` : 'compact-project'}`}>
+    {project.featured && <ProjectVisual project={project} />}
+    <div className="project-body">
+      <div className="project-meta"><span className="mono">{String(index + 1).padStart(2, '0')} / {project.featured ? 'Featured project' : project.filter}</span><span className="project-status">{project.status}</span></div>
+      <h3><button onClick={() => onOpen(project)} aria-label={`View details: ${project.title}`}>{name}<ArrowUpRight className="project-title-arrow" size={25} aria-hidden="true" /></button></h3>
+      {subtitle && <p className="project-subtitle">{subtitle}</p>}
+      <p className="project-description">{project.shortDescription}</p>
+      {project.metric && <p className="project-metric"><strong>{project.metric}</strong><span>{project.metricNote}</span></p>}
+      {project.featured && <p className="project-contribution"><span className="eyebrow">My contribution</span>{project.contributions[0]}</p>}
+      <ul className="project-technologies" aria-label="Technologies">{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
+      <div className="project-links"><button className="text-link" onClick={() => onOpen(project)} aria-label={`View details: ${project.title}`}>View Details <Plus size={16} aria-hidden="true" /></button>{project.githubUrl && <a className="subtle-link" href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`View code: ${project.title} (opens in a new tab)`}>View Code <ArrowUpRight size={15} aria-hidden="true" /></a>}{project.demoUrl && <a className="subtle-link" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${project.demoLabel}: ${project.title} (opens in a new tab)`}>{project.demoLabel} <ArrowUpRight size={15} aria-hidden="true" /></a>}</div>
+    </div>
+  </article>
 }
